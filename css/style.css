@@ -1,0 +1,268 @@
+@font-face {
+  font-family: "Raleway";
+  src: url("../font/raleway/Raleway-v4020-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../font/raleway/Raleway-v4020-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../font/raleway/Raleway-v4020-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../font/raleway/Raleway-v4020-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../font/raleway/Raleway-v4020-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-page: #ffffff;
+  --bg-soft: #f8f9fa;
+  --text-main: #0b3b3c;
+  --text-muted: #242121;
+  --accent-teal: #00b2a0;
+  --container-w: 1140px;
+  --section-py: 96px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Raleway", system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: var(--bg-page);
+}
+
+.container {
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Шапка */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 24px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.nav a:hover {
+  color: var(--accent-teal);
+}
+
+/* Hero */
+.hero {
+  min-height: 82vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  color: var(--text-main);
+}
+
+.hero-subtitle {
+  margin-top: 8px;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 400;
+  color: var(--text-main);
+}
+
+/* Секции */
+.section {
+  padding: var(--section-py) 0;
+}
+
+.section--soft {
+  background: var(--bg-soft);
+}
+
+.section-title {
+  text-align: center;
+  text-transform: uppercase;
+  font-size: clamp(1.35rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  color: var(--text-main);
+  margin-bottom: 48px;
+}
+
+.section-title--left {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.two-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+
+.two-cols p + p,
+.split-text p + p {
+  margin-top: 16px;
+}
+
+.split-block {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.split-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* Команда */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.team-card {
+  text-align: center;
+}
+
+.team-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.team-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.team-role {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Подвал */
+.footer {
+  background: var(--accent-teal);
+  padding: 56px 0;
+  text-align: center;
+}
+
+.footer-logo {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--text-main);
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+  .split-block {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-py: 56px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .nav {
+    justify-content: center;
+    gap: 12px 18px;
+  }
+
+  .two-cols,
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
